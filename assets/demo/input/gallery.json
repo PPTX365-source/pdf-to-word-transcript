@@ -1,0 +1,26 @@
+{
+  "width_cm": 15.0,
+  "page_ext": "jpg",
+  "printed_offset": 1,
+  "caption": "原刊第 {printed:02d} 页（PDF 第 {pdf} 页）",
+  "captions": {
+    "1": "封面（PDF 第 1 页）",
+    "2": "目录与编者按（PDF 第 2 页）"
+  },
+  "front": {
+    "title": "原刊前置页 ｜ PDF 第 1–2 页（封面、目录与编者按）",
+    "pages": [1, 2]
+  },
+  "galleries": [
+    {
+      "heading": "三件套工作法：从翻页书到可检索资料",
+      "title": "原刊版面 ｜ 原刊第 03–04 页（PDF 第 3–4 页）",
+      "pages": [3, 4]
+    },
+    {
+      "heading": "OCR 只是草稿：校对环节的四条规则",
+      "title": "原刊版面 ｜ 原刊第 05–06 页（PDF 第 5–6 页）",
+      "pages": [5, 6]
+    }
+  ]
+}
