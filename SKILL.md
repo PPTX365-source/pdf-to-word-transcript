@@ -32,9 +32,7 @@ author: AI鱼塘社
 ## 必备依赖
 
 ```bash
-python -m pip install pymupdf pillow img2pdf python-docx lxml
-# 本地 OCR（开源、离线；中文模型已随包分发）
-python -m pip install rapidocr_onnxruntime
+python -m pip install -r requirements.txt
 ```
 
 - OCR 引擎可插拔：`rapidocr`（默认本地）/ `mediakit`（若环境有 `mediakit-cli` 则自动优先）/ `none`（仅出图，人工或视觉模型转录）。
@@ -157,11 +155,11 @@ pdf-to-word-transcript/
 │   ├── dump_blocks.py
 │   ├── md_to_docx.py
 │   └── attach_page_gallery.py
-├── assets/demo/                 自造 6 页样刊（输入+输出）
-├── docs/                        公众号文章（HTML + Markdown）与配图
+├── assets/demo/                 自造 6 页样刊（文本输入 + 生成脚本）
+├── requirements.txt
+├── CHANGELOG.md
 ├── README.md
-├── LICENSE
-└── CHANGELOG.md
+└── LICENSE
 ```
 
 ## 边界与诚实声明

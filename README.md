@@ -29,22 +29,20 @@
 
 ## 安装
 
-**方式一：下载 zip**（v1.0.0 发布包）解压到你的 Agent Skills 目录：
+**克隆本仓库** 到 Agent Skills 目录（目录名保持 `pdf-to-word-transcript`）：
 
 ```bash
 # 常见位置（按你的客户端为准）
 #   ~/.claude/skills/  |  ~/.agents/skills/  |  <工作区>/.skills/
-unzip pdf-to-word-transcript-v1.0.0.zip -d ~/.claude/skills/
+git clone https://github.com/PPTX365-source/pdf-to-word-transcript.git ~/.claude/skills/pdf-to-word-transcript
 ```
 
-**方式二：克隆本仓库** 到同名 skills 目录。
-
-> 仓库内为源码与文档；演示样刊的页图 / PDF / DOCX 等二进制产物，以及公众号文章 HTML 与配图，随 v1.0.0 发布包（zip）提供。
+> 仓库内为源码、脚本与文档。演示样刊的页图 / PDF / DOCX 等二进制产物不在仓库中，可用 `assets/demo/make_demo_magazine.py` 自行生成。
 
 **依赖：**
 
 ```bash
-python -m pip install pymupdf pillow img2pdf python-docx lxml rapidocr_onnxruntime
+python -m pip install -r requirements.txt
 # 可选：环境里已有 mediakit-cli 时自动优先使用其云端 OCR
 ```
 
@@ -82,8 +80,10 @@ python scripts/attach_page_gallery.py work/文字稿.docx work/pages work/galler
 │   ├── 04-canvas-submit.md  已打开的 Word 的 OOXML 取回—提交（可选）
 │   └── 05-pitfalls.md       15 个实战坑
 ├── scripts/                 8 个独立可调用脚本
-├── assets/demo/             自造 6 页样刊（生成脚本 + 文本输入 + 二进制产物见发布包）
-└── docs/                    公众号文章与配图（随发布包提供）
+├── assets/demo/             自造 6 页样刊（生成脚本 + 文本输入）
+├── requirements.txt
+├── CHANGELOG.md
+└── LICENSE
 ```
 
 ## 演示样刊
@@ -91,7 +91,7 @@ python scripts/attach_page_gallery.py work/文字稿.docx work/pages work/galler
 `assets/demo/` 是一本自造的 6 页双栏样刊《鱼塘月报 第01期》，不涉及任何真实项目资料。
 
 - `make_demo_magazine.py` 可重新生成 6 页页图、Markdown 与本地翻页书镜像；
-- 完整产物（`原版合并.pdf`、`文字稿.docx`、`图文版.docx`）随 v1.0.0 发布包提供；
+- 生成的 `原版合并.pdf`、`文字稿.docx`、`图文版.docx` 可作为端到端验收样例；
 - 它同时是翻页书抓取适配器的测试夹具：`probe_flipbook.py assets/demo/input/flipbook_mirror` 会识别 `config.js` 中的 6 页、`files/mobile/` 目录并生成清单。
 
 ## 重要说明
